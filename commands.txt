@@ -1,0 +1,6 @@
+1- mkdir reacte-native-expo
+2- cd reacte-native-expo
+3- code .
+4- npx create-expo-app@latest .
+5- npm run reset-project ==> y
+6- 
