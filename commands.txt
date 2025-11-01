@@ -3,4 +3,7 @@
 3- code .
 4- npx create-expo-app@latest .
 5- npm run reset-project ==> y
-6- 
+6- npx expo ==> a (Run the project on Android simulator)
+7- npm install @react-native-async-storage/async-storage (Local Storage)
+8- npm install convex
+9- 
