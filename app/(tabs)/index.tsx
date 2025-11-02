@@ -1,39 +1,32 @@
+import { createHomeStyles } from "@/assets/styles/home.style";
+import Header from "@/components/Header";
+import { api } from "@/convex/_generated/api";
 import useTheme from "@/hooks/useTheme";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { useQuery } from "convex/react";
+import { LinearGradient } from "expo-linear-gradient";
+import React from "react";
+import { Pressable, StatusBar, Text } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function Index() {
   const { toggleDarkMode, colors } = useTheme();
+
+  const todos = useQuery(api.todos.getTodos);
+
+  const homeStyles = createHomeStyles(colors);
+
   return (
-    <View style={styles.container}>
-      <Text style={styles.content}>
-        Edit app/index.tsx to edit this screen.
-      </Text>
-      <Text>Second Text</Text>
-      <Pressable onPress={toggleDarkMode}>
-        <Text>Theme</Text>
-      </Pressable>
-    </View>
+    <LinearGradient
+      colors={colors.gradients.background}
+      style={homeStyles.container}
+    >
+      <StatusBar barStyle={colors.statusBarStyle} />
+      <SafeAreaView style={homeStyles.safeArea}>
+        <Header />
+        <Pressable onPress={toggleDarkMode}>
+          <Text>Theme</Text>
+        </Pressable>
+      </SafeAreaView>
+    </LinearGradient>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    gap: 10,
-    flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
-    backgroundColor: "#F5FCFF",
-  },
-  content: {
-    fontSize: 55,
-    textAlign: "center",
-    margin: 5,
-    color: "#333333",
-    fontWeight: "bold",
-    fontStyle: "italic",
-    textDecorationLine: "underline",
-    textShadowColor: "blue",
-    textShadowOffset: { width: 1, height: 1 },
-    textShadowRadius: 2,
-  },
-});
