@@ -1,50 +1,128 @@
-# Welcome to your Expo app 👋
+# React Native Todo App with Convex
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A modern, full-featured todo application built with React Native (Expo) and Convex backend. Features a beautiful UI with gradient themes, real-time data synchronization, and comprehensive todo management capabilities.
 
-## Get started
+## ✨ Features
 
-1. Install dependencies
+- ✅ **Todo Management**: Add, edit, delete, and toggle todos
+- 🎨 **Beautiful UI**: Gradient-based design with theme support
+- 📊 **Progress Tracking**: View completion statistics
+- ⚙️ **Settings**: Customize preferences and app behavior
+- 🔄 **Real-time Sync**: Powered by Convex for instant updates
+- 💾 **Persistent Storage**: Cloud-based database
 
+## 🛠️ Tech Stack
+
+- **Frontend**: React Native (Expo) with TypeScript
+- **Backend**: Convex (real-time database)
+- **Routing**: Expo Router (file-based)
+- **UI**: React Native components with Expo Linear Gradient
+- **Storage**: AsyncStorage for local data persistence
+- **State Management**: Convex React hooks
+
+## 📦 Installation
+
+### Option 1: Using Existing Project
+
+1. Clone the repository
+   ```bash
+   git clone <repository-url>
+   cd reacte-native-convex
+   ```
+
+2. Install dependencies
    ```bash
    npm install
    ```
 
-2. Start the app
-
+3. Set up Convex
    ```bash
-   npx expo start
+   npx convex dev
+   ```
+   Follow the prompts to create a Convex account and configure your deployment.
+
+4. Start the development server
+   ```bash
+   npm start
    ```
 
-In the output, you'll find options to open the app in a
+### Option 2: Setup from Scratch
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+1. Create and initialize Expo project
+   ```bash
+   mkdir reacte-native-convex
+   cd reacte-native-convex
+   npx create-expo-app@latest .
+   npm run reset-project
+   # Press 'y' when prompted
+   ```
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+2. Install required dependencies
+   ```bash
+   npm install convex
+   npm install @react-native-async-storage/async-storage
+   npx expo install expo-linear-gradient
+   ```
 
-## Get a fresh project
+3. Set up Convex backend
+   ```bash
+   npx convex dev
+   ```
+   This will guide you through creating a Convex account and setting up your deployment.
 
-When you're ready, run:
+4. Start development servers
+   ```bash
+   # Terminal 1: Start Convex dev server (if not already running)
+   npx convex dev
 
-```bash
-npm run reset-project
+   # Terminal 2: Start Expo dev server
+   npm start
+   # Press 'a' for Android simulator or scan QR code for device
+   ```
+
+## 🚀 Available Scripts
+
+- `npm start` - Start Expo development server
+- `npm run android` - Run on Android emulator/device
+- `npm run ios` - Run on iOS simulator/device
+- `npm run web` - Run in web browser
+- `npm run lint` - Run ESLint
+
+## 📁 Project Structure
+
+```
+reacte-native-convex/
+├── app/                    # Expo Router pages
+│   └── (tabs)/            # Tab-based navigation
+│       ├── index.tsx      # Home/Todo list page
+│       └── settings.tsx    # Settings page
+├── components/            # Reusable components
+│   ├── TodoInput.tsx
+│   ├── Header.tsx
+│   ├── ProgressStats.tsx
+│   └── ...
+├── convex/               # Convex backend
+│   ├── schema.ts        # Database schema
+│   └── todos.ts         # Todo mutations & queries
+├── assets/              # Images, styles
+└── hooks/               # Custom React hooks
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## 📱 Usage
 
-## Learn more
+1. **Add Todos**: Use the input field on the home screen to create new todos
+2. **Toggle Completion**: Tap the checkbox to mark todos as complete/incomplete
+3. **Edit Todos**: Tap the edit icon to modify todo text
+4. **Delete Todos**: Tap the delete icon to remove todos
+5. **View Stats**: Navigate to Settings to see completion statistics
+6. **Clear All**: Use the Danger Zone in Settings to delete all todos
 
-To learn more about developing your project with Expo, look at the following resources:
+## 🔗 Resources
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+- [Expo Documentation](https://docs.expo.dev/)
+- [Convex Documentation](https://docs.convex.dev/)
+- [React Native Documentation](https://reactnative.dev/)
 
-## Join the community
+## 📄 License
 
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+This project is private.
