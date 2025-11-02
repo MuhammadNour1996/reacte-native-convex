@@ -36,6 +36,8 @@ const TodoInput = () => {
           onChangeText={setNewTodo}
           onSubmitEditing={handleAddTodo}
           placeholderTextColor={colors.textMuted}
+          multiline
+          numberOfLines={2}
         />
         <TouchableOpacity
           onPress={handleAddTodo}

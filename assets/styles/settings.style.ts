@@ -11,7 +11,7 @@ export const createSettingsStyles = (colors: ColorScheme) => {
     },
     header: {
       paddingHorizontal: 24,
-      paddingVertical: 32,
+      paddingVertical: 39,
       paddingBottom: 24,
     },
     titleContainer: {

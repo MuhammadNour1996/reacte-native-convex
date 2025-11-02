@@ -10,7 +10,7 @@ export default function RootLayout() {
     <ConvexProvider client={convex}>
       <ThemeProvider>
         <Stack screenOptions={{ headerShown: false }}>
-          <Stack.Screen name="(tabs)" options={{ title: "Index Screen" }} />
+          <Stack.Screen name="(tabs)" options={{ title: "Home Screen" }} />
         </Stack>
       </ThemeProvider>
     </ConvexProvider>
